@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teters College | Student Portal</title>
+    <meta name="description" content="Premium academic command center for Teters College students.">
+
+    <!-- Google Fonts: Playfair Display (Serif/Luxury), Inter (Sans/Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="app-container">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="logo-icon">T</span>
+                    <h1 class="logo-text">Teters College</h1>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-target="dashboard">
+                        <span class="material-icons-outlined">dashboard</span>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-target="courses">
+                        <span class="material-icons-outlined">school</span>
+                        <span>Courses</span>
+                    </li>
+                    <li class="nav-item" data-target="assignments">
+                        <span class="material-icons-outlined">assignment</span>
+                        <span>Assignments</span>
+                    </li>
+                    <li class="nav-item" data-target="attendance">
+                        <span class="material-icons-outlined">calendar_today</span>
+                        <span>Attendance</span>
+                    </li>
+                    <li class="nav-item" data-target="sports">
+                        <span class="material-icons-outlined">sports_soccer</span>
+                        <span>Sports</span>
+                    </li>
+                    <li class="nav-item" data-target="profile">
+                        <span class="material-icons-outlined">person</span>
+                        <span>Profile</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn">
+                    <span class="material-icons-outlined">logout</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="content-area">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-welcome">
+                    <h2 id="welcome-message">Welcome back, Student</h2>
+                    <p class="current-date" id="current-date">Today is ...</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <span class="material-icons-outlined">search</span>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="icon-btn notification-btn">
+                        <span class="material-icons-outlined">notifications</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-profile-mini">
+                        <img src="https://ui-avatars.com/api/?name=TC&background=D6AD60&color=000" alt="User"
+                            id="user-avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <div id="views-container">
+
+                <!-- Dashboard View -->
+                <section id="view-dashboard" class="view-section active">
+
+                    <!-- Stats Row -->
+                    <div class="stats-grid">
+                        <div class="stat-card luxury-card">
+                            <div class="stat-icon"><span class="material-icons-outlined">grade</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Subject Wise Grade</span>
+                                <h3 class="stat-value" id="cgpa-value">3.85</h3>
+                                <span class="stat-trend positive">↑ Top 5%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card luxury-card">
+                            <div class="stat-icon"><span class="material-icons-outlined">emoji_events</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Sports Score</span>
+                                <h3 class="stat-value" id="sports-score">92/100</h3>
+                                <span class="stat-trend stable">- Captain</span>
+                            </div>
+                        </div>
+                        <div class="stat-card luxury-card">
+                            <div class="stat-icon"><span class="material-icons-outlined">check_circle</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Attendance</span>
+                                <h3 class="stat-value" id="attendance-value">95%</h3>
+                                <span class="stat-trend positive">Excellent</span>
+                            </div>
+                        </div>
+                        <div class="stat-card luxury-card">
+                            <div class="stat-icon"><span class="material-icons-outlined">class</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Active Courses</span>
+                                <h3 class="stat-value">6</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Dashboard Grid -->
+                    <div class="dashboard-grid">
+
+                        <!-- Left Col: Academic Performance -->
+                        <div class="dashboard-col-large">
+                            <div class="content-card luxury-card">
+                                <div class="card-header">
+                                    <h3>Academic Performance</h3>
+                                    <button class="text-btn">View Report</button>
+                                </div>
+                                <div class="card-body" id="academic-chart-container">
+                                    <!-- Placeholder for chart/table -->
+                                    <div class="performance-list" id="subject-performance-list">
+                                        <!-- Injected by JS -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="content-card luxury-card">
+                                <div class="card-header">
+                                    <h3>Recent Assignments</h3>
+                                    <button class="text-btn">View All</button>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="task-list" id="pending-assignments-list">
+                                        <!-- Injected by JS -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Col: Sidebar specific widgets -->
+                        <div class="dashboard-col-small">
+                            <!-- Sports Widget -->
+                            <div class="content-card luxury-card highlight-glow">
+                                <div class="card-header">
+                                    <h3>Athletics</h3>
+                                </div>
+                                <div class="card-body sport-widget">
+                                    <div class="sport-badge">
+                                        <span class="material-icons-outlined">sports_basketball</span>
+                                        <span>Varsity Basketball</span>
+                                    </div>
+                                    <div class="achievement-mini">
+                                        <span class="medal gold">🥇</span> Regional MVP
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Announcements -->
+                            <div class="content-card luxury-card">
+                                <div class="card-header">
+                                    <h3>Notices</h3>
+                                </div>
+                                <div class="card-body notices-list">
+                                    <div class="notice-item">
+                                        <span class="notice-date">Feb 01</span>
+                                        <p>Spring Semester registration closes soon.</p>
+                                    </div>
+                                    <div class="notice-item">
+                                        <span class="notice-date">Jan 28</span>
+                                        <p>Library hours extended for finals.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Courses View (Hidden initially) -->
+                <section id="view-courses" class="view-section">
+                    <h2 class="section-title">Enrolled Courses</h2>
+                    <div class="courses-grid" id="courses-list">
+                        <!-- Injected by JS -->
+                    </div>
+                </section>
+
+                <!-- Assignments View (Hidden) -->
+                <section id="view-assignments" class="view-section">
+                    <h2 class="section-title">Assignments & Tasks</h2>
+                    <div class="content-card luxury-card">
+                        <div class="card-body">
+                            <p>Assignment details module...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance View (Hidden) -->
+                <section id="view-attendance" class="view-section">
+                    <h2 class="section-title">Attendance Record</h2>
+                    <div class="content-card luxury-card">
+                        <div class="card-body">
+                            <p>Attendance history module...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sports View (Hidden) -->
+                <section id="view-sports" class="view-section">
+                    <h2 class="section-title">Sports Performance</h2>
+                    <div class="content-card luxury-card">
+                        <div class="card-body">
+                            <p>Detailed sports analytics module...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile View (Hidden) -->
+                <section id="view-profile" class="view-section">
+                    <h2 class="section-title">Student Profile</h2>
+                    <div class="content-card luxury-card">
+                        <div class="card-body">
+                            <p>User profile settings...</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

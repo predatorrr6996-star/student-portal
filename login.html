@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Teters College</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific Login Styles */
+        body.login-body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: rgba(18, 18, 18, 0.8);
+            border: 1px solid var(--color-border);
+            backdrop-filter: blur(20px);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .login-card:hover {
+            border-color: var(--color-text-accent);
+        }
+
+        .login-logo {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--color-text-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            color: white;
+            font-family: var(--font-sans);
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--color-text-accent);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--color-text-accent);
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            background: #e5c150;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .form-footer a {
+            color: var(--color-text-accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">T</div>
+            <h2 class="login-title">Student Portal</h2>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Student ID</label>
+                    <input type="text" id="student-id" placeholder="e.g. 2023-TC-8821" required value="2023-TC-8821">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required value="password">
+                </div>
+
+                <button type="submit" class="login-btn">Secure Login</button>
+            </form>
+
+            <div class="form-footer">
+                <p>Forgot password? <a href="#">Contact Administration</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('student-id').value;
+            const pass = document.getElementById('password').value;
+
+            if (id && pass) {
+                // Mock Authentication
+                localStorage.setItem('teters_student_auth', 'true');
+                // Persist default user if not exists
+                if (!localStorage.getItem('teters_app_data')) {
+                    // We will let the main app script handle data init, 
+                    // just setting auth here is enough.
+                }
+
+                // Redirect with auth param to ensuring index.html picks it up
+                window.location.href = 'index.html?auth=true';
+            }
+        });
+    </script>
+</body>
+
+</html>
